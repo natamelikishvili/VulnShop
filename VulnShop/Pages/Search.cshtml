@@ -1,0 +1,43 @@
+﻿@page
+@model VulnShop.Pages.SearchModel
+@{
+    ViewData["Title"] = "Search";
+}
+
+<h1>Product search</h1>
+
+<form method="get" class="mb-3">
+    <div class="input-group">
+        <input name="q" value="@Model.Q" class="form-control" placeholder="Search products..." />
+        <button type="submit" class="btn btn-primary">Search</button>
+    </div>
+</form>
+
+@if (!string.IsNullOrWhiteSpace(Model.Q))
+{
+    @* INTENTIONALLY VULNERABLE: Html.Raw turns off output encoding *@
+    <p>Results for: @Html.Raw(Model.Q)</p>
+
+    <p class="text-muted"><small>Query: <code>@Model.ExecutedQuery</code></small></p>
+
+    @if (Model.SqlError != null)
+    {
+        <div class="alert alert-danger">@Model.SqlError</div>
+    }
+    else if (!Model.Results.Any())
+    {
+        <p>No products found.</p>
+    }
+    else
+    {
+        <table class="table">
+            <thead><tr><th>ID</th><th>Name</th><th>Description</th><th>Price</th></tr></thead>
+            <tbody>
+                @foreach (var p in Model.Results)
+                {
+                    <tr><td>@p.Id</td><td>@p.Name</td><td>@p.Description</td><td>@p.Price</td></tr>
+                }
+            </tbody>
+        </table>
+    }
+}
