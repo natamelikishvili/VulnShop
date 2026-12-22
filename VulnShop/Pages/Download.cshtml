@@ -1,0 +1,13 @@
+﻿@page
+@model VulnShop.Pages.DownloadModel
+@{
+    ViewData["Title"] = "Download";
+}
+
+<h1>Download</h1>
+<ul>
+    @foreach (var f in Model.AvailableFiles)
+    {
+        <li><a href="/Download?fileName=@f">@f</a></li>
+    }
+</ul>

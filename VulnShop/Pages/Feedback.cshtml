@@ -1,0 +1,31 @@
+﻿@page
+@model VulnShop.Pages.FeedbackModel
+@{
+    ViewData["Title"] = "Feedback";
+}
+
+<h1>Feedback</h1>
+
+<form method="post" class="mb-4">
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Message" class="form-label"></label>
+        <textarea asp-for="Message" class="form-control" rows="3"></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+
+<h2>Previous feedback</h2>
+@foreach (var f in Model.Entries)
+{
+    <div class="card mb-2">
+        <div class="card-body">
+            <h6>@f.Name</h6>
+            @* message rendered without encoding *@
+            <p>@Html.Raw(f.Message)</p>
+        </div>
+    </div>
+}
